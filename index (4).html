@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pengu's Partner in Crime Test 😈</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&family=Quicksand:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #fff7f0;
+      --card: #ffffff;
+      --red: #ff3c5f;
+      --orange: #ff8c00;
+      --yellow: #ffd000;
+      --green: #00c48c;
+      --blue: #3d5afe;
+      --purple: #9c27b0;
+      --ghost: #b39ddb;
+      --text: #1a1a2e;
+      --muted: #666;
+      --shadow: 4px 4px 0px #1a1a2e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      background-image:
+        radial-gradient(circle at 10% 15%, rgba(255,60,95,0.07) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(179,157,219,0.12) 0%, transparent 40%);
+      font-family: 'Quicksand', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 2rem 0;
+    }
+
+    /* ── Flying Emojis ── */
+    .sky { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+
+    /* upward floaters */
+    .fly-up {
+      position: absolute;
+      animation: flyUp linear infinite;
+      opacity: 0.13;
+      user-select: none;
+    }
+    @keyframes flyUp {
+      0%   { transform: translateY(108vh) rotate(0deg) scale(1);   opacity: 0.13; }
+      50%  { opacity: 0.18; }
+      100% { transform: translateY(-12vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    /* side-to-side flyers */
+    .fly-side {
+      position: absolute;
+      animation: flySide linear infinite;
+      opacity: 0.12;
+      user-select: none;
+    }
+    @keyframes flySide {
+      0%   { transform: translateX(-8vw) translateY(0px) rotate(-10deg); opacity: 0; }
+      10%  { opacity: 0.14; }
+      50%  { transform: translateX(108vw) translateY(-40px) rotate(15deg); opacity: 0.14; }
+      100% { transform: translateX(120vw) translateY(10px) rotate(5deg); opacity: 0; }
+    }
+
+    /* ghost bob */
+    .ghost-float {
+      position: absolute;
+      animation: ghostBob ease-in-out infinite, ghostDrift linear infinite;
+      opacity: 0.1;
+      user-select: none;
+    }
+    @keyframes ghostBob {
+      0%,100% { transform: translateY(0px) scale(1); }
+      50%      { transform: translateY(-18px) scale(1.05); }
+    }
+    @keyframes ghostDrift {
+      0%   { left: -5vw; opacity: 0; }
+      5%   { opacity: 0.1; }
+      95%  { opacity: 0.1; }
+      100% { left: 108vw; opacity: 0; }
+    }
+
+    /* ── Layout ── */
+    .container { position: relative; z-index: 1; width: 92%; max-width: 630px; text-align: center; }
+
+    .screen { animation: popUp 0.5s cubic-bezier(.34,1.56,.64,1) both; }
+    @keyframes popUp {
+      from { opacity: 0; transform: scale(0.85) translateY(22px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* ═══════════ INTRO ═══════════ */
+    .intro-badge {
+      display: inline-block; background: var(--yellow);
+      border: 3px solid var(--text); border-radius: 50px;
+      padding: .3rem 1.2rem; font-size: .78rem; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase;
+      color: var(--text); margin-bottom: 1rem; box-shadow: var(--shadow);
+    }
+
+    h1 { font-family: 'Boogaloo', cursive; font-size: 3.2rem; color: var(--text); line-height: 1.1; margin-bottom: .6rem; }
+    h1 .red  { color: var(--red); }
+    h1 .ghost-col { color: var(--purple); }
+
+    .intro-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; margin-bottom: 2rem; }
+
+    .btn-start {
+      background: var(--red); color: #fff;
+      font-family: 'Boogaloo', cursive; font-size: 1.4rem;
+      padding: .85rem 2.8rem; border: 3px solid var(--text); border-radius: 50px;
+      cursor: pointer; box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s;
+    }
+    .btn-start:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--text); }
+    .btn-start:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 var(--text); }
+
+    .icon-row { display: flex; justify-content: center; gap: .9rem; margin-bottom: 1.5rem; flex-wrap: wrap; }
+    .icon-row span { font-size: 2.1rem; display: inline-block; animation: iconWobble 1.8s infinite ease-in-out; }
+    .icon-row span:nth-child(2) { animation-delay:.25s; }
+    .icon-row span:nth-child(3) { animation-delay:.5s; }
+    .icon-row span:nth-child(4) { animation-delay:.75s; }
+    .icon-row span:nth-child(5) { animation-delay:1s; }
+    .icon-row span:nth-child(6) { animation-delay:1.25s; }
+    @keyframes iconWobble {
+      0%,100% { transform: rotate(-8deg) scale(1); }
+      50%      { transform: rotate(8deg) scale(1.18); }
+    }
+
+    /* pengu name stamp */
+    .pengu-stamp {
+      display: inline-block; background: var(--purple); color: #fff;
+      font-family: 'Boogaloo', cursive; font-size: 1.1rem;
+      border: 3px solid var(--text); border-radius: 12px;
+      padding: .2rem .9rem; box-shadow: var(--shadow);
+      transform: rotate(-2deg); margin: 0 .2rem;
+    }
+
+    /* ═══════════ QUIZ ═══════════ */
+    .progress-wrap { display: flex; align-items: center; gap: .7rem; margin-bottom: 1.4rem; }
+    .progress-track {
+      flex: 1; height: 12px; background: #e0e0e0;
+      border: 2.5px solid var(--text); border-radius: 50px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--purple), var(--red), var(--orange), var(--yellow));
+      border-radius: 50px; transition: width .5s cubic-bezier(.34,1.56,.64,1);
+    }
+    .progress-label { font-weight: 700; font-size: .85rem; color: var(--muted); white-space: nowrap; }
+
+    .q-card {
+      background: var(--card); border: 3px solid var(--text); border-radius: 20px;
+      padding: 2rem 1.8rem 1.5rem; box-shadow: var(--shadow); margin-bottom: 1rem; position: relative;
+    }
+    /* ghost theme card tint */
+    .q-card.spooky { background: #f7f0ff; border-color: var(--purple); box-shadow: 4px 4px 0 var(--purple); }
+
+    .q-tag {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      color: #fff; font-family: 'Boogaloo', cursive; font-size: .85rem;
+      padding: .2rem 1rem; border: 2.5px solid var(--text); border-radius: 50px;
+      white-space: nowrap; letter-spacing: .5px; background: var(--blue);
+    }
+    .q-tag.ghost-tag { background: var(--purple); }
+
+    .q-emoji { font-size: 3rem; display: block; margin: .4rem 0 .8rem; animation: iconWobble 2s infinite; }
+    .q-text { font-size: 1.15rem; font-weight: 700; color: var(--text); line-height: 1.55; margin-bottom: 1.4rem; }
+    .q-text .hi { color: var(--purple); font-size: 1.25rem; }
+
+    .options { display: grid; gap: .7rem; }
+    .opt-btn {
+      background: var(--card); border: 2.5px solid var(--text); border-radius: 12px;
+      color: var(--text); font-family: 'Quicksand', sans-serif; font-size: .95rem; font-weight: 700;
+      padding: .8rem 1.1rem; cursor: pointer; text-align: left;
+      transition: transform .12s, box-shadow .12s, background .15s;
+      box-shadow: 3px 3px 0 var(--text);
+    }
+    .opt-btn:hover:not(:disabled) { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--text); background: #fff5f7; }
+    .opt-btn:active:not(:disabled) { transform: translate(2px,2px); box-shadow: 1px 1px 0 var(--text); }
+    .opt-btn.correct { background: #d4fce8; border-color: var(--green); box-shadow: 3px 3px 0 var(--green); }
+    .opt-btn.wrong   { background: #ffe5ea; border-color: var(--red);   box-shadow: 3px 3px 0 var(--red); }
+    .opt-btn:disabled { cursor: default; }
+
+    .feedback { margin-top: 1rem; font-size: 1rem; font-weight: 700; min-height: 1.3rem; }
+    .feedback.good { color: var(--green); }
+    .feedback.bad  { color: var(--orange); }
+
+    .btn-next {
+      background: var(--text); color: var(--yellow);
+      font-family: 'Boogaloo', cursive; font-size: 1.2rem;
+      padding: .7rem 2rem; border: 3px solid var(--text); border-radius: 50px;
+      cursor: pointer; box-shadow: var(--shadow);
+      transition: transform .12s, box-shadow .12s;
+      display: none; margin-top: .6rem;
+    }
+    .btn-next:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #333; }
+
+    /* ═══════════ FINAL ═══════════ */
+    .final-emoji-big { font-size: 5rem; display: block; animation: popIn .5s ease both; }
+    @keyframes popIn {
+      0%  { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.25); }
+      100%{ transform: scale(1); opacity: 1; }
+    }
+    .final-title { font-family: 'Boogaloo', cursive; font-size: 2.6rem; color: var(--text); margin: .5rem 0 .3rem; }
+    .score-chip {
+      display: inline-block; background: var(--yellow);
+      border: 3px solid var(--text); border-radius: 50px;
+      padding: .4rem 1.4rem; font-weight: 700; font-size: 1rem;
+      color: var(--text); box-shadow: var(--shadow); margin-bottom: 1rem;
+    }
+    .final-sub { color: var(--muted); font-size: .97rem; line-height: 1.6; margin-bottom: 1.6rem; }
+
+    .big-q-box {
+      background: var(--red); border: 3px solid var(--text);
+      border-radius: 20px; padding: 1.8rem; box-shadow: var(--shadow);
+    }
+    .big-q-text { font-family: 'Boogaloo', cursive; font-size: 1.85rem; color: #fff; line-height: 1.4; margin-bottom: 1.3rem; }
+    .big-q-text .pengu-w { color: var(--yellow); }
+
+    .yn-row { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-yes {
+      background: var(--yellow); color: var(--text);
+      font-family: 'Boogaloo', cursive; font-size: 1.3rem;
+      padding: .8rem 2.2rem; border: 3px solid var(--text); border-radius: 50px;
+      cursor: pointer; box-shadow: var(--shadow); transition: transform .12s, box-shadow .12s;
+    }
+    .btn-yes:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 #000; }
+    .btn-no {
+      background: transparent; color: rgba(255,255,255,.85);
+      font-family: 'Quicksand', sans-serif; font-size: .95rem; font-weight: 700;
+      padding: .8rem 1.8rem; border: 2.5px solid rgba(255,255,255,.5); border-radius: 50px;
+      cursor: pointer; transition: all .2s; position: relative;
+    }
+    .btn-no:hover { background: rgba(255,255,255,.15); }
+
+    /* ═══════════ CELEBRATION ═══════════ */
+    .celebrate-title { font-family: 'Boogaloo', cursive; font-size: 3rem; color: var(--text); margin: .7rem 0 .3rem; }
+    .celebrate-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 480px; margin: 0 auto 1.4rem; }
+
+    .gif-area {
+      margin: 0 auto 1.4rem; max-width: 300px;
+      border: 3px solid var(--text); border-radius: 16px;
+      overflow: hidden; box-shadow: var(--shadow);
+    }
+    .gif-area img { width: 100%; display: block; }
+
+    .chaos-list { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-bottom: 1.5rem; }
+    .chaos-tag {
+      background: var(--card); border: 2.5px solid var(--text); border-radius: 50px;
+      padding: .4rem 1rem; font-size: .88rem; font-weight: 700; color: var(--text);
+      box-shadow: 3px 3px 0 var(--text); animation: tagBounce 1.5s infinite ease-in-out;
+    }
+    .chaos-tag:nth-child(2) { animation-delay:.15s; background:#fff5c0; }
+    .chaos-tag:nth-child(3) { animation-delay:.3s;  background:#ffe5ea; }
+    .chaos-tag:nth-child(4) { animation-delay:.45s; background:#d4fce8; }
+    .chaos-tag:nth-child(5) { animation-delay:.6s;  background:#f0e7ff; }
+    .chaos-tag:nth-child(6) { animation-delay:.75s; background:#e0e7ff; }
+    .chaos-tag:nth-child(7) { animation-delay:.9s;  background:#ffe8f5; }
+    @keyframes tagBounce {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(-6px); }
+    }
+
+    /* ═══════════ CONFETTI ═══════════ */
+    .cf {
+      position: fixed; border-radius: 2px;
+      animation: cfFall linear forwards;
+      pointer-events: none; z-index: 9999;
+    }
+    @keyframes cfFall {
+      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+
+<!-- ── Sky layer: flying emojis ── -->
+<div class="sky" id="sky"></div>
+
+<div class="container">
+
+  <!-- ═══ INTRO ═══ -->
+  <div id="intro" class="screen">
+    <div class="intro-badge">🔒 Top Secret: For Pengu Only 🔒</div>
+    <div class="icon-row">
+      <span>😈</span><span>👻</span><span>🔥</span><span>💣</span><span>🌪️</span><span>🕯️</span>
+    </div>
+    <h1>Hey <span class="ghost-col">Pengu</span>... 👀<br/>I Need a <span class="red">Partner in Crime</span></h1>
+    <p class="intro-sub">
+      You think you've got what it takes? 😏<br/>
+      5 questions. Pure chaos. A lil' spooky. Zero chill.<br/>
+      Let's find out if you're really my person, <span class="pengu-stamp">Pengu 🐧</span>
+    </p>
+    <button class="btn-start" onclick="startQuiz()">Challenge Accepted 🔥</button>
+  </div>
+
+  <!-- ═══ QUIZ ═══ -->
+  <div id="quiz" class="screen hidden">
+    <div class="progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width:0%"></div>
+      </div>
+      <div class="progress-label" id="progressLabel">1 / 6</div>
+    </div>
+    <div class="q-card" id="qCard">
+      <div class="q-tag" id="qTag">Question 1</div>
+      <span class="q-emoji" id="qEmoji">😈</span>
+      <div class="q-text" id="qText">Loading...</div>
+      <div class="options" id="optionsWrap"></div>
+      <div class="feedback" id="feedbackMsg"></div>
+    </div>
+    <button class="btn-next" id="btnNext" onclick="nextQuestion()">Next up →</button>
+  </div>
+
+  <!-- ═══ FINAL ═══ -->
+  <div id="final" class="screen hidden">
+    <span class="final-emoji-big">😏</span>
+    <div class="final-title">Quiz Done, Pengu!</div>
+    <div class="score-chip" id="scoreChip">6 / 6 🔥</div>
+    <p class="final-sub" id="finalSub">Now for the REAL question...</p>
+    <div class="big-q-box">
+      <div class="big-q-text">
+        So <span class="pengu-w">Pengu</span>... will you officially<br/>
+        be my Partner in Crime? 😈💥
+      </div>
+      <div class="yn-row">
+        <button class="btn-yes" onclick="sayYes()">😈 OBVIOUSLY YES</button>
+        <button class="btn-no" id="btnNo" onclick="noClick()">Umm idk...</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ CELEBRATION ═══ -->
+  <div id="celebration" class="screen hidden">
+    <div style="font-size:5rem; animation: popIn 0.5s ease both;">🎉👻😈🎊</div>
+    <div class="celebrate-title">WE'RE OFFICIAL, PENGU! 🐧🔥</div>
+    <p class="celebrate-sub">
+      You passed the ultimate test! You're now certified as my one and only
+      Partner in Crime 😈 — chaos agent, ghost hunter, midnight snack buddy,
+      and the best unhinged human I know. 💕
+    </p>
+    <div class="gif-area">
+      <img src="https://media.giphy.com/media/3oriO0OEd9QIDdllqo/giphy.gif" alt="Celebration!"/>
+    </div>
+    <div class="chaos-list">
+      <div class="chaos-tag">😈 Official Mischief Partner</div>
+      <div class="chaos-tag">👻 Ghost Hunt Buddy</div>
+      <div class="chaos-tag">🔥 Chaos Agent</div>
+      <div class="chaos-tag">🌙 Midnight Accomplice</div>
+      <div class="chaos-tag">💣 Bad Idea Expert</div>
+      <div class="chaos-tag">🐧 My Pengu Forever</div>
+      <div class="chaos-tag">🕯️ Spooky Soulmate</div>
+    </div>
+    <p style="color:var(--muted); font-size:.9rem; margin-top:.5rem;">
+      <strong style="color:var(--text);">Official Partner in Crime since today. 💌</strong>
+    </p>
+  </div>
+
+</div>
+
+<script>
+  /* ════════════════════════════════
+     QUESTIONS — Pengu + Mischief + Ghostly
+  ════════════════════════════════ */
+  const questions = [
+    {
+      tag: "Chaos Test #1 😈",
+      emoji: "🌪️",
+      spooky: false,
+      text: "Pengu, I text you at 11pm: 'I have a terrible idea. You in?' What do you say?",
+      opts: [
+        { t: "💀 'TELL ME EVERYTHING RIGHT NOW'", ok: true },
+        { t: "😴 'Pengu needs sleep, maybe tomorrow'", ok: false },
+        { t: "📋 'What's the exact plan?'", ok: false },
+        { t: "🙅 'No terrible ideas, thanks'", ok: false },
+      ],
+      yay: "That's my Pengu!! Only correct answer 😈🔥",
+      nay: "Pengu... that was the ONLY right answer 😂",
+    },
+    {
+      tag: "👻 Spooky Round #2",
+      emoji: "👻",
+      spooky: true,
+      text: "Pengu, I say 'let's sneak into an abandoned building at midnight with flashlights.' You:",
+      opts: [
+        { t: "😱 'Absolutely not, Pengu is scared'", ok: false },
+        { t: "🔦 'Already Googling the address'", ok: true },
+        { t: "🏠 'Why not just watch a horror movie?'", ok: false },
+        { t: "📞 'Should we call someone first?'", ok: false },
+      ],
+      yay: "YESSS Pengu!! Ghost hunter mode activated 👻🔦",
+      nay: "Pengu... it's called an ADVENTURE 😂👻",
+    },
+    {
+      tag: "Mischief Meter #3 🔥",
+      emoji: "💣",
+      spooky: false,
+      text: "We're bored, Pengu. I suggest something completely unplanned and slightly unhinged. You:",
+      opts: [
+        { t: "🙅 'That sounds irresponsible'", ok: false },
+        { t: "😂 'Let's make it worse, actually'", ok: true },
+        { t: "📱 'Google says it might be dangerous'", ok: false },
+        { t: "🥱 'Pengu is tired honestly'", ok: false },
+      ],
+      yay: "THAT is the Pengu energy I need 🌪️😂",
+      nay: "Pengu we're gonna work on this 😂",
+    },
+    {
+      tag: "👻 Ghost Round #4",
+      emoji: "🕯️",
+      spooky: true,
+      text: "Pengu, I suggest we do a Ouija board session at 3am in the dark. Your reaction?",
+      opts: [
+        { t: "😰 'Pengu wants NO part of this'", ok: false },
+        { t: "🕯️ 'I'll light the candles, you grab the board'", ok: true },
+        { t: "🙏 'Let's not summon anything please'", ok: false },
+        { t: "💡 'Can we keep the lights on at least?'", ok: false },
+      ],
+      yay: "PENGU IS FEARLESS!! This is why I need you 👻🕯️",
+      nay: "Pengu the ghosts are friendly (probably) 😂👻",
+    },
+    {
+      tag: "Vibe Check #5 🚗",
+      emoji: "🌙",
+      spooky: false,
+      text: "Random midnight drive with zero destination, Pengu. Creepy road, good music. Your move?",
+      opts: [
+        { t: "🗺️ 'Pengu needs a route and a plan'", ok: false },
+        { t: "⛽ 'Only if we have full tank'", ok: false },
+        { t: "🎶 'I'm the DJ, Pengu picks the vibes'", ok: true },
+        { t: "😐 'This seems pointless honestly'", ok: false },
+      ],
+      yay: "PLAYLIST RIGHTS GRANTED TO PENGU 🎶🔥",
+      nay: "Pengu the vibe IS the point 😭",
+    },
+    {
+      tag: "Final Boss #6 💀",
+      emoji: "😈",
+      spooky: false,
+      text: "I say 'Pengu, let's do something we'll definitely laugh about at 2am for years.' Your face:",
+      opts: [
+        { t: "😬 Nervous sweating", ok: false },
+        { t: "😑 Immediate regret already", ok: false },
+        { t: "😂 'Pengu already knows the answer is yes'", ok: true },
+        { t: "🏃 *Pengu starts walking away slowly*", ok: false },
+      ],
+      yay: "PERFECT PENGU ANSWER. I'm keeping you forever 😈💕",
+      nay: "Pengu... option 3 was RIGHT THERE 😭😂",
+    }
+  ];
+
+  let current = 0, score = 0, answered = false;
+
+  /* ────── Flying sky emojis ────── */
+  const upPool    = ["😈","🔥","💣","🌪️","⚡","💥","😂","🌙","✨","💀","🎉","🐧","❤️","👀"];
+  const ghostPool = ["👻","🕯️","💀","🕸️","🦇","🌙","🔮","☠️"];
+  const sidePool  = ["🐧","✨","💫","⭐","🌟","🔥","💕"];
+
+  const sky = document.getElementById("sky");
+
+  // upward floaters
+  for (let i = 0; i < 22; i++) {
+    const d = document.createElement("div");
+    d.className = "fly-up";
+    d.textContent = upPool[Math.floor(Math.random() * upPool.length)];
+    d.style.left = Math.random() * 100 + "vw";
+    d.style.animationDuration  = (11 + Math.random() * 14) + "s";
+    d.style.animationDelay     = (Math.random() * 14) + "s";
+    d.style.fontSize = (1.3 + Math.random() * 1.8) + "rem";
+    sky.appendChild(d);
+  }
+
+  // ghost drifters
+  for (let i = 0; i < 6; i++) {
+    const g = document.createElement("div");
+    g.className = "ghost-float";
+    g.textContent = ghostPool[Math.floor(Math.random() * ghostPool.length)];
+    g.style.top = (10 + Math.random() * 75) + "vh";
+    g.style.fontSize = (1.6 + Math.random() * 2) + "rem";
+    g.style.animationDuration  = (18 + Math.random() * 20) + "s, " + (3 + Math.random() * 2) + "s";
+    g.style.animationDelay     = (Math.random() * 18) + "s, " + (Math.random() * 3) + "s";
+    sky.appendChild(g);
+  }
+
+  // side flyers (penguins!)
+  for (let i = 0; i < 5; i++) {
+    const s = document.createElement("div");
+    s.className = "fly-side";
+    s.textContent = sidePool[Math.floor(Math.random() * sidePool.length)];
+    s.style.top = (5 + Math.random() * 85) + "vh";
+    s.style.fontSize = (1.2 + Math.random() * 1.4) + "rem";
+    s.style.animationDuration = (14 + Math.random() * 16) + "s";
+    s.style.animationDelay    = (Math.random() * 16) + "s";
+    sky.appendChild(s);
+  }
+
+  /* ────── Screen switching ────── */
+  function show(id) {
+    ["intro","quiz","final","celebration"].forEach(s => {
+      document.getElementById(s).classList.add("hidden");
+    });
+    const el = document.getElementById(id);
+    el.classList.remove("hidden");
+    el.classList.remove("screen"); void el.offsetWidth; el.classList.add("screen");
+  }
+
+  function startQuiz() { show("quiz"); loadQ(); }
+
+  function loadQ() {
+    answered = false;
+    document.getElementById("btnNext").style.display = "none";
+    document.getElementById("feedbackMsg").textContent = "";
+
+    const q = questions[current];
+    const card = document.getElementById("qCard");
+
+    // spooky card styling
+    if (q.spooky) {
+      card.classList.add("spooky");
+      document.getElementById("qTag").classList.add("ghost-tag");
+    } else {
+      card.classList.remove("spooky");
+      document.getElementById("qTag").classList.remove("ghost-tag");
+    }
+
+    document.getElementById("qTag").textContent = q.tag;
+    document.getElementById("qEmoji").textContent = q.emoji;
+    document.getElementById("qText").textContent = q.text;
+    document.getElementById("progressFill").style.width = (current / questions.length * 100) + "%";
+    document.getElementById("progressLabel").textContent = (current + 1) + " / " + questions.length;
+
+    const wrap = document.getElementById("optionsWrap");
+    wrap.innerHTML = "";
+    q.opts.forEach((o) => {
+      const b = document.createElement("button");
+      b.className = "opt-btn";
+      b.textContent = o.t;
+      b.onclick = () => pick(b, o.ok);
+      wrap.appendChild(b);
+    });
+  }
+
+  function pick(btn, correct) {
+    if (answered) return;
+    answered = true;
+    document.querySelectorAll(".opt-btn").forEach((b, i) => {
+      b.disabled = true;
+      if (questions[current].opts[i].ok) b.classList.add("correct");
+    });
+    const fb = document.getElementById("feedbackMsg");
+    if (correct) {
+      score++;
+      btn.classList.add("correct");
+      fb.textContent = questions[current].yay;
+      fb.className = "feedback good";
+    } else {
+      btn.classList.add("wrong");
+      fb.textContent = questions[current].nay;
+      fb.className = "feedback bad";
+    }
+    document.getElementById("btnNext").style.display = "inline-block";
+  }
+
+  function nextQuestion() {
+    current++;
+    if (current < questions.length) loadQ(); else showFinal();
+  }
+
+  function showFinal() {
+    document.getElementById("progressFill").style.width = "100%";
+    show("final");
+    document.getElementById("scoreChip").textContent = score + " / " + questions.length + " 🔥";
+    const msgs = [
+      "PERFECT SCORE, Pengu!! You were literally made for this. Now the real question...",
+      "Not bad, Pengu! You've got the vibe. Now for the REAL question...",
+      "Pengu... we need to work on you. But I still like you. Here's the real question..."
+    ];
+    document.getElementById("finalSub").textContent =
+      score === questions.length ? msgs[0] : score >= 4 ? msgs[1] : msgs[2];
+  }
+
+  let noCount = 0;
+  const noLines = [
+    "Pengu please 🥺",
+    "...you sure? 🙏",
+    "I'll share my snacks 🍕",
+    "PENGU PLEASE 😭",
+    "Last chance Pengu!! 😤",
+    "Okay forcing it 😂"
+  ];
+  function noClick() {
+    const btn = document.getElementById("btnNo");
+    noCount++;
+    if (noCount < noLines.length) {
+      btn.textContent = noLines[noCount];
+      btn.style.position = "relative";
+      btn.style.left = (Math.random() * 60 - 30) + "px";
+      btn.style.top  = (Math.random() * 24 - 12) + "px";
+    } else { sayYes(); }
+  }
+
+  function sayYes() {
+    show("celebration");
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    const colors = ["#ff3c5f","#ff8c00","#ffd000","#00c48c","#3d5afe","#9c27b0","#fff","#b39ddb"];
+    for (let i = 0; i < 160; i++) {
+      setTimeout(() => {
+        const p = document.createElement("div");
+        p.className = "cf";
+        const s = 6 + Math.random() * 10;
+        p.style.cssText = `left:${Math.random()*100}vw;width:${s}px;height:${s}px;` +
+          `background:${colors[Math.floor(Math.random()*colors.length)]};` +
+          `border-radius:${Math.random()>.5?"50%":"3px"};` +
+          `animation-duration:${2+Math.random()*3}s;`;
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 5500);
+      }, i * 22);
+    }
+  }
+</script>
+</body>
+</html>
